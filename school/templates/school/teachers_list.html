@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Список учителей</title>
+</head>
+<body>
+    <h1>Список учителей школы</h1>
+
+    {% for teacher in teachers %}
+        <div class="teacher">
+            <h2>{{ teacher.name }} - {{ teacher.subject }}</h2>
+
+            <h3>Ученики:</h3>
+            <ul>
+                {% for student in teacher.students.all %}
+                    <li>{{ student.name }}</li>
+                {% empty %}
+                    <li>У учителя пока нет учеников</li>
+                {% endfor %}
+            </ul>
+        </div>
+        <hr>
+    {% endfor %}
+</body>
+</html>
